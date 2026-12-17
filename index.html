@@ -68,6 +68,22 @@ footer{text-align:center;color:#8292a8;font-size:11px;padding:18px 0}
  <h2 class="section-title">Your next review</h2><div class="card"><h3>Weekly check-in</h3><p>Ask yourself: What felt easier? What was difficult? What small adjustment would make practice more realistic this week?</p></div>
  <button class="btn ghost full" style="margin-top:16px" onclick="resetData()">Reset prototype data on this device</button>
 </section>
+
+<section class="card" id="ai-companion" style="margin-top:18px">
+  <div class="eyebrow">MINDSHIFT AI COMPANION</div>
+  <h2>Your personal growth partner</h2>
+  <p class="muted">Talk through challenges, understand your thoughts and build better habits.</p>
+
+  <div class="field">
+    <label for="aiMessage">What is on your mind today?</label>
+    <textarea id="aiMessage" rows="3" placeholder="Tell me what you are thinking or struggling with..."></textarea>
+  </div>
+
+  <button class="btn full" id="aiSend" onclick="sendMindshiftMessage()">Talk to MINDSHIFT AI</button>
+
+  <div class="card" id="aiReply" style="margin-top:14px;display:none;white-space:pre-wrap"></div>
+</section>
+ 
 </main>
 <footer>MINDSHIFT AI • Public beta prototype<br>Personal development, not clinical diagnosis or treatment.</footer>
 </div>
@@ -110,5 +126,53 @@ let ex=descriptions[data.focus]||["Notice, name, choose","Pause once today. Name
 function resetData(){if(confirm("This clears MINDSHIFT AI prototype data stored in this browser. Continue?")){localStorage.removeItem("mindshift_v1");data={completed:0,traits:[],answers:[],journal:""};renderQuestions();renderTraits();go("home")}}
 renderQuestions();renderTraits();refresh();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+
+async function sendMindshiftMessage() {
+  const input = document.getElementById("aiMessage");
+  const button = document.getElementById("aiSend");
+  const reply = document.getElementById("aiReply");
+
+  const message = input.value.trim();
+
+  if (!message) {
+    alert("Please enter your thoughts first.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "MINDSHIFT AI is thinking...";
+  reply.style.display = "block";
+  reply.textContent = "Please wait...";
+
+  try {
+    const response = await fetch(
+      "https://mindshift-ai-backend.onrender.com/api/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: message
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "AI connection failed.");
+    }
+
+    reply.textContent = result.reply || "No response received.";
+
+  } catch (error) {
+    reply.textContent =
+      "Connection error: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Talk to MINDSHIFT AI";
+  }
+  }
 </script>
 </body></html>
