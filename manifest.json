@@ -1,0 +1,10 @@
+{
+  "name": "MINDSHIFT AI",
+  "short_name": "MINDSHIFT",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1422",
+  "theme_color": "#101827",
+  "description": "A personal psychology and behaviour development companion.",
+  "icons": []
+}

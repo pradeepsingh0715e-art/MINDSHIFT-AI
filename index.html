@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="MINDSHIFT AI — a personal psychology and behaviour development companion.">
+<link rel="manifest" href="manifest.json">
+<title>MINDSHIFT AI</title>
+<style>
+:root{--bg:#0d1422;--panel:#172235;--panel2:#1d2b42;--text:#f4f7fb;--muted:#aab7ca;--line:#2b3b53;--blue:#7dd3fc;--mint:#86efac;--gold:#fcd58b;--purple:#d8b4fe;--danger:#fca5a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#263a58 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 2px 16px}.brand{font-weight:850;letter-spacing:1.8px;font-size:17px}.brand span{color:var(--blue)}.tag{font-size:11px;color:var(--muted);letter-spacing:1px}
+main{padding-bottom:18px}.hero{padding:25px 22px;border:1px solid #334b69;border-radius:24px;background:linear-gradient(135deg,#203c5a,#1a2940 60%,#34294a);box-shadow:0 18px 50px #0004}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.7px}.hero h1{font-size:32px;line-height:1.12;margin:10px 0}.hero p{color:#d2deed;margin:8px 0 18px}.btn{border:0;border-radius:14px;padding:13px 17px;font-weight:750;background:var(--blue);color:#102033}.btn.secondary{background:#2b3d56;color:var(--text);border:1px solid #405571}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.full{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed}
+.section-title{font-size:18px;margin:24px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:16px}.card h3{margin:7px 0 4px;font-size:15px}.card p{margin:0;color:var(--muted);font-size:13px}.ico{font-size:23px}.stat{font-size:25px;font-weight:800}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.progress{height:9px;border-radius:99px;background:#304159;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--mint));border-radius:99px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#101a2bea;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:10}.navin{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:7px 2px;border-radius:12px}.nav button b{display:block;font-size:19px;font-weight:500}.nav button.active{color:var(--blue);background:#24354d}
+.view{display:none}.view.active{display:block}.field{margin:15px 0}.field label{display:block;font-weight:700;margin-bottom:8px}.choice{display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:13px;margin:8px 0;background:#172438}.choice input{margin-top:5px;accent-color:#7dd3fc}.choice span{font-size:14px}.range-row{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.range{width:100%;accent-color:var(--blue)}
+.pill{display:inline-block;border:1px solid #45617f;color:var(--blue);border-radius:99px;padding:4px 9px;font-size:11px;margin:3px 4px 3px 0}.task{display:flex;gap:12px;align-items:flex-start}.task input{width:20px;height:20px;margin-top:3px;accent-color:#86efac}.task.done{opacity:.65}.task.done strong{text-decoration:line-through}.divider{height:1px;background:var(--line);margin:14px 0}.notice{padding:13px;border-radius:13px;background:#302b20;border:1px solid #655638;color:#f9dfaa;font-size:12px;margin-top:16px}
+textarea,input[type=text]{width:100%;background:#101a2a;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
+footer{text-align:center;color:#8292a8;font-size:11px;padding:18px 0}
+@media(min-width:600px){.hero h1{font-size:40px}.app{padding-left:24px;padding-right:24px}.grid{gap:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">MIND<span>SHIFT</span> AI</div><div class="tag">YOUR PERSONAL DEVELOPMENT COMPANION</div></div><div class="pill">BETA • V1</div></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h1>Understand yourself.<br>Build what comes next.</h1><p>A practical space to explore your patterns, choose the qualities you want to develop, and practise small changes consistently.</p><button class="btn" onclick="go('assessment')">Begin self-assessment →</button></div>
+ <h2 class="section-title">Your development dashboard</h2>
+ <div class="grid">
+  <div class="card"><div class="ico">🧠</div><div class="stat" id="completedStat">0</div><p>Exercises completed</p></div>
+  <div class="card"><div class="ico">🔥</div><div class="stat" id="streakStat">0</div><p>Practice days in a row</p></div>
+ </div>
+ <h2 class="section-title">Your current focus</h2><div class="card" id="focusCard"><h3>Start with self-discovery</h3><p>Complete the short check-in to receive a suggested starting focus. This is a reflection tool, not a clinical assessment.</p></div>
+ <h2 class="section-title">Today's practice</h2><div class="card" id="todayCard"><h3>Notice, name, choose</h3><p>Pause once today. Name what you are feeling, notice the thought attached to it, and choose one helpful next action.</p><div style="margin-top:12px"><button class="btn secondary" onclick="go('training')">Open daily practice</button></div></div>
+ <div class="notice">MINDSHIFT AI supports personal development and wellbeing. It does not diagnose or treat mental health conditions. You remain in control of your goals and data.</div>
+</section>
+
+<section id="assessment" class="view">
+ <div class="eyebrow">STEP 1 • SELF-DISCOVERY</div><h1>Understand your starting point</h1><p class="muted">Rate how often each statement feels true for you lately. There are no right or wrong answers.</p>
+ <div id="questions"></div>
+ <div class="field"><label for="goal">What would you most like to work on?</label><input id="goal" type="text" maxlength="100" placeholder="e.g. confidence, focus, emotional balance"></div>
+ <button class="btn full" onclick="submitAssessment()">Create my starting plan</button>
+ <p class="small">Your answers are used only in this browser in this prototype. They are not sent to a server.</p>
+</section>
+
+<section id="identity" class="view">
+ <div class="eyebrow">STEP 2 • IDENTITY DESIGN</div><h1>Choose qualities to practise</h1><p class="muted">Select up to three qualities you want to strengthen. Think of these as skills to practise, not labels you must live up to.</p>
+ <div id="traits"></div><button class="btn full" onclick="saveTraits()">Save my development direction</button>
+ <div class="card" style="margin-top:14px"><h3>Your chosen direction</h3><div id="chosenTraits" class="muted">No qualities selected yet.</div></div>
+</section>
+
+<section id="training" class="view">
+ <div class="eyebrow">STEP 3 • DAILY PRACTICE</div><h1>Small actions. Real practice.</h1><p class="muted">A suggested routine you can adapt to your day.</p>
+ <div class="card"><div class="pill">TODAY'S EXERCISE</div><h3 id="exerciseTitle">Notice, name, choose</h3><p id="exerciseDesc">Pause and identify one thought or feeling before deciding what to do next.</p><div class="divider"></div><label class="task"><input type="checkbox" id="taskCheck" onchange="completeTask()"><span><strong>I've completed today's practice</strong><br><span class="small">Mark complete after you have genuinely tried it.</span></span></label></div>
+ <h2 class="section-title">Reflection journal</h2><div class="card"><label for="journal">What did you notice? What might you try next time?</label><textarea id="journal" rows="4" placeholder="Write a few private notes..."></textarea><button class="btn secondary full" style="margin-top:10px" onclick="saveJournal()">Save reflection on this device</button><p class="small" id="journalMsg"></p></div>
+ <h2 class="section-title">Practice principles</h2><div class="card"><p>• Aim for consistency, not perfection.<br>• Use curiosity instead of self-criticism.<br>• Make changes small enough to repeat.<br>• Review what works and adjust.</p></div>
+</section>
+
+<section id="progress" class="view">
+ <div class="eyebrow">STEP 4 • REVIEW & EVOLVE</div><h1>Your progress</h1><p class="muted">Track practice, not your worth. Progress is rarely a straight line.</p>
+ <div class="grid"><div class="card"><p>Completed practices</p><div class="stat" id="pCompleted">0</div></div><div class="card"><p>Chosen qualities</p><div class="stat" id="pTraits">0</div></div></div>
+ <h2 class="section-title">Your development focus</h2><div class="card" id="progressFocus"><p class="muted">Complete your self-assessment to see your suggested focus.</p></div>
+ <h2 class="section-title">Your next review</h2><div class="card"><h3>Weekly check-in</h3><p>Ask yourself: What felt easier? What was difficult? What small adjustment would make practice more realistic this week?</p></div>
+ <button class="btn ghost full" style="margin-top:16px" onclick="resetData()">Reset prototype data on this device</button>
+</section>
+</main>
+<footer>MINDSHIFT AI • Public beta prototype<br>Personal development, not clinical diagnosis or treatment.</footer>
+</div>
+<nav class="nav"><div class="navin">
+<button class="active" data-nav="home" onclick="go('home')"><b>⌂</b>Home</button>
+<button data-nav="assessment" onclick="go('assessment')"><b>◎</b>Discover</button>
+<button data-nav="training" onclick="go('training')"><b>✦</b>Practice</button>
+<button data-nav="progress" onclick="go('progress')"><b>▥</b>Progress</button>
+</div></nav>
+<script>
+const qs=[
+ ["I can usually recognise what I am feeling.","emotional"],
+ ["I pause before reacting when I feel stressed.","emotional"],
+ ["I trust myself to take on unfamiliar challenges.","confidence"],
+ ["I often delay tasks that matter to me.","focus"],
+ ["I can return to a task after getting distracted.","focus"],
+ ["I speak to myself with patience when I make mistakes.","selfkindness"],
+ ["I take small actions toward goals even when motivation is low.","consistency"],
+ ["I can consider another perspective during disagreement.","relationships"]
+];
+const traitsList=["Confidence","Consistency","Focus","Emotional balance","Self-compassion","Communication","Resilience","Curiosity"];
+let data=JSON.parse(localStorage.getItem("mindshift_v1")||"{}");
+data.completed=data.completed||0;data.traits=data.traits||[];data.answers=data.answers||[];data.journal=data.journal||"";
+function persist(){localStorage.setItem("mindshift_v1",JSON.stringify(data));refresh()}
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===id));window.scrollTo(0,0);refresh()}
+function renderQuestions(){document.getElementById("questions").innerHTML=qs.map((q,i)=>`<div class="field"><label>${i+1}. ${q[0]}</label><div class="range-row"><span>Rarely</span><span>Often</span></div><input class="range" type="range" min="1" max="5" value="3" id="q${i}"><div class="range-row"><span>1</span><span id="v${i}">3 / 5</span><span>5</span></div></div>`).join("");qs.forEach((q,i)=>document.getElementById("q"+i).addEventListener("input",e=>document.getElementById("v"+i).textContent=e.target.value+" / 5"))}
+function submitAssessment(){data.answers=qs.map((q,i)=>Number(document.getElementById("q"+i).value));data.goal=document.getElementById("goal").value.trim();const groups={emotional:[0,1],confidence:[2],focus:[3,4],selfkindness:[5],consistency:[6],relationships:[7]};let scores={};Object.keys(groups).forEach(k=>scores[k]=groups[k].reduce((s,i)=>s+data.answers[i],0)/groups[k].length);let low=Object.entries(scores).sort((a,b)=>a[1]-b[1])[0][0];data.focus=low;persist();go("identity")}
+function renderTraits(){document.getElementById("traits").innerHTML=traitsList.map(t=>`<label class="choice"><input type="checkbox" value="${t}" ${data.traits.includes(t)?"checked":""} onchange="limitTraits(this)"><span>${t}</span></label>`).join("");showTraits()}
+function limitTraits(el){let checked=[...document.querySelectorAll('#traits input:checked')];if(checked.length>3){el.checked=false;alert("Choose up to three qualities.");}showTraits()}
+function showTraits(){let chosen=[...document.querySelectorAll('#traits input:checked')].map(x=>x.value);document.getElementById("chosenTraits").textContent=(chosen.length?chosen.join(" • "):"No qualities selected yet.")}
+function saveTraits(){data.traits=[...document.querySelectorAll('#traits input:checked')].map(x=>x.value);persist();go("training")}
+function completeTask(){if(document.getElementById("taskCheck").checked){if(!data.completedToday){data.completed++;data.completedToday=new Date().toDateString();data.lastDone=new Date().toDateString()}persist()}else{document.getElementById("taskCheck").checked=!!data.completedToday&&data.completedToday===new Date().toDateString()}}
+function saveJournal(){data.journal=document.getElementById("journal").value;persist();document.getElementById("journalMsg").textContent="Saved on this device."}
+function focusName(){return ({emotional:"Emotional awareness",confidence:"Confidence",focus:"Focus and attention",selfkindness:"Self-compassion",consistency:"Consistency",relationships:"Communication and perspective-taking"})[data.focus]||"Self-discovery"}
+function refresh(){document.getElementById("completedStat").textContent=data.completed;document.getElementById("streakStat").textContent=data.lastDone?1:0;document.getElementById("pCompleted").textContent=data.completed;document.getElementById("pTraits").textContent=data.traits.length;
+let f=focusName();if(data.answers.length){document.getElementById("focusCard").innerHTML=`<h3>${f}</h3><p>Your answers suggest this may be a useful area to practise first. This is a reflection prompt, not a diagnosis.</p><span class="pill">Suggested focus</span>`;document.getElementById("progressFocus").innerHTML=`<h3>${f}</h3><p class="muted">Review this focus weekly and decide whether it still feels useful.</p>`}
+document.getElementById("taskCheck").checked=!!data.completedToday&&data.completedToday===new Date().toDateString();document.getElementById("journal").value=data.journal||"";if(data.traits.length)document.getElementById("chosenTraits").textContent=data.traits.join(" • ");
+let descriptions={emotional:["Name the feeling","Pause for 60 seconds. Name the emotion without judging it, notice where you feel it, then choose one helpful next step."],confidence:["One small brave action","Choose a manageable action you have been putting off. Take the first step and record what you learned, regardless of the outcome."],focus:["Single-task sprint","Choose one meaningful task. Put distractions aside and work on it for 10 focused minutes, then take a short break."],selfkindness:["Supportive self-talk","Notice one self-critical thought. Ask what you would say to a friend in the same situation, then try that wording for yourself."],consistency:["Make it repeatable","Choose a two-minute version of a habit you value. Decide when and where you will do it tomorrow."],relationships:["Listen to understand","In one conversation, summarise the other person's point before sharing your own view. Notice what changes."]};
+let ex=descriptions[data.focus]||["Notice, name, choose","Pause once today. Name what you are feeling, notice the thought attached to it, and choose one helpful next action."];document.getElementById("exerciseTitle").textContent=ex[0];document.getElementById("exerciseDesc").textContent=ex[1]}
+function resetData(){if(confirm("This clears MINDSHIFT AI prototype data stored in this browser. Continue?")){localStorage.removeItem("mindshift_v1");data={completed:0,traits:[],answers:[],journal:""};renderQuestions();renderTraits();go("home")}}
+renderQuestions();renderTraits();refresh();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
